@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tintero</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#201e20">
+<meta name="apple-mobile-web-app-title" content="Tintero">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-scr="load">
+<canvas id="stage" aria-label="Lienzo"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<header id="top">
+  <nav class="isle" id="tl"></nav>
+  <div id="mid"><button id="docname" title="Cambiar el nombre"></button><button id="save"></button></div>
+  <nav class="isle" id="tr"></nav>
+</header>
+
+<aside id="rail">
+  <div class="vs" id="vsize" role="slider" aria-label="Tamaño" tabindex="0"><i></i><b></b></div>
+  <button id="eye" title="Cuentagotas (mantén pulsado: menú rápido)"></button>
+  <div class="vs" id="vop" role="slider" aria-label="Opacidad" tabindex="0"><i></i><b></b></div>
+  <button id="undo" title="Deshacer"></button>
+  <button id="redo" title="Rehacer"></button>
+</aside>
+<div id="tip" hidden><canvas width="240" height="240"></canvas><span></span></div>
+
+<section id="panel" hidden></section>
+<section id="ctx" hidden></section>
+<div id="chip" hidden></div>
+<div id="loupe" hidden></div>
+<div id="drag" hidden></div>
+<div id="radial" hidden></div>
+<section id="refw" hidden><header><span>Referencia</span><button id="refx" aria-label="Cerrar referencia"></button></header><canvas></canvas></section>
+<button id="uncl" hidden>Mostrar controles</button>
+<div id="toast" role="status"></div>
+
+<main id="gal" hidden>
+  <header><h1>Tintero</h1><div><button id="gimp" class="btn">Importar</button><button id="gnew" class="btn pri">Nuevo lienzo</button></div></header>
+  <div id="cards"></div>
+  <p id="gnote"></p>
+</main>
+<div id="modal" hidden></div>
+<input type="file" id="file" hidden>
+<div id="load">Preparando la mesa…</div>
+
+<script src="motor.js"></script>
+<script src="pinceles.js"></script>
+<script src="trazo.js"></script>
+<script src="herramientas.js"></script>
+<script src="archivo.js"></script>
+<script src="nube.js"></script>
+<script src="interfaz.js"></script>
+<script src="instalar.js"></script>
+<script src="muestra.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+// Tintero · dibujo de muestra, pintado con los propios pinceles la primera vez que se abre.
+async function muestra() {
+  await newDoc(2048, 1536, 'Faro al anochecer'); const rnd = Math.random; Math.random = rng(8);
+  const B = n => brushes.find(b => b.name === n), W0 = 2048, H0 = 1536;
+  const st = (name, col, size, pts, o = {}) => { strokeStart({ ...B(name), str: 0 }, { size, op: o.op ?? 1, color: col, pen: true, ...o }); const n = pts.length; pts.forEach((p, i) => { const q = p[2] ?? .75; strokePoint(p[0], p[1], q, 1.57, 0, i * 12); }); strokeEnd(); };
+  const crv = (pts, n = 40) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n * (pts.length - 1), k = Math.min(pts.length - 2, t | 0), f = t - k, P = q => pts[clamp(q, 0, pts.length - 1)], c = j => .5 * (2 * P(k)[j] + (P(k + 1)[j] - P(k - 1)[j]) * f + (2 * P(k - 1)[j] - 5 * P(k)[j] + 4 * P(k + 1)[j] - P(k + 2)[j]) * f * f + (3 * P(k)[j] - P(k - 1)[j] - 3 * P(k + 1)[j] + P(k + 2)[j]) * f * f * f); o.push([c(0), c(1), P(0)[2] !== undefined ? clamp(c(2)) : undefined]); } return o; };
+  const lay = n => { const l = newLayer(n); doc.layers.push(l); doc.active = l.id; return l; };
+  const shape = (col, fn) => { const c = document.createElement('canvas'); c.width = W0; c.height = H0; const x = c.getContext('2d'); x.fillStyle = col; x.beginPath(); fn(x); x.fill(); upload(work('up'), c); pass('copy', W.stroke, null, { uT: W.up }); Object.assign(live, { on: true, op: 1, wet: 0, mode: 0, erase: false, clone: false, raw: false, noSel: true }); bakeStroke(R.full()); clearTex(W.stroke); live.on = false; };
+  film.on = false; doc.bg = '#f2b38a'; doc.layers[0].name = 'Cielo';
+  const sky = ['#27325f', '#3f4378', '#6d5288', '#a85f86', '#dd7a74', '#f39a6c', '#f9bf7d', '#fbd796'];
+  sky.forEach((c, i) => { for (let k = 0; k < 2; k++) st('Témpera seca', c, 230, crv([[-80, 40 + i * 128 + k * 56, .95], [700, 20 + i * 128 + k * 60, .95], [1400, 60 + i * 128 + k * 50, .95], [2140, 30 + i * 128 + k * 58, .95]])); });
+  for (let i = 0; i < 9; i++) st('Suavizador', '#000000', 300, crv([[-40, 90 + i * 112, .8], [1000, 120 + i * 112, .8], [2090, 80 + i * 112, .8]]), { smudge: true, op: .7 });
+  lay('Sol y nubes'); shape('#ffe9b0', x => x.arc(560, 860, 118, 0, 7)); st('Halo', '#ff9e5e', 760, [[560, 860, .9], [566, 862, .9], [558, 858, .9]], { op: .8 });
+  [[1180, 300, 1], [300, 420, .8], [1660, 520, .75], [800, 610, .6]].forEach(([x, y, s]) => { for (let k = 0; k < 6; k++) st('Nubes', k < 3 ? '#8d5a8c' : '#ffc6a0', 210 * s, crv([[x - 330 * s + k * 40, y + 26 - k * 9, .7], [x, y - k * 12, 1], [x + 330 * s - k * 36, y + 14 - k * 6, .6]], 18), { op: .75 }); });
+  lay('Mar'); shape('#24466e', x => x.rect(0, 960, W0, 576)); act().alpha = true;
+  for (let i = 0; i < 46; i++) { const y = 968 + i * 12.5, a = (i * 397) % 1700, w = 200 + (i * 71) % 460; st('Acrílico', ['#2f6b8c', '#1b335c', '#3f8f9e', '#5b5f96'][i % 4], 16 + i * .8, crv([[a, y, .5], [a + w / 2, y + 7, .9], [a + w, y, .4]], 14)); }
+  for (let i = 0; i < 26; i++) { const y = 972 + i * 17, w = 40 + (i * 53) % 130; st('Témpera seca', i % 3 ? '#ffc98d' : '#ffe9b0', 16, [[560 - w + (i * 37) % 40, y, .7], [560 + w * .4, y + 2, .9], [560 + w, y, .5]]); }
+  lay('Acantilado'); shape('#2b2140', x => { x.moveTo(1010, 1536); x.bezierCurveTo(1060, 1300, 1150, 1270, 1190, 1130); x.bezierCurveTo(1230, 1010, 1330, 980, 1470, 960); x.bezierCurveTo(1700, 920, 1900, 960, 2048, 900); x.lineTo(2048, 1536); }); act().alpha = true;
+  for (let i = 0; i < 26; i++) { const x = 1090 + i * 38, y = 1180 + (i * 97) % 200 - i * 3; st('Óleo plano', ['#4a3159', '#5f3b62', '#3a2c55', '#7c4766'][i % 4], 46 + (i * 13) % 40, crv([[x - 70, y + 40, .6], [x + 40, y + 6, .95], [x + 170, y - 24, .5]], 14)); }
+  for (let i = 0; i < 5; i++) st('Témpera seca', i < 2 ? '#e88a63' : '#7a4a6a', 44, crv([[1220, 1070 + i * 22, .7], [1360, 1000 + i * 22, .8], [1680, 962 + i * 22, .8], [2060, 940 + i * 24, .6]], 24));
+  act().alpha = false; for (let i = 0; i < 5; i++) st('Hierba', i % 2 ? '#4b5a4e' : '#2c3a45', 74, crv([[1310, 985, .6], [1500, 948, .8], [1800, 944, .8], [2050, 902, .7]], 24));
+  lay('Faro'); shape('#f7e6d2', x => { x.moveTo(1572, 960); x.lineTo(1606, 470); x.lineTo(1734, 470); x.lineTo(1768, 960); }); act().alpha = true;
+  [[560, 74], [720, 78], [880, 90]].forEach(([y, h]) => shape0(y, h)); function shape0(y, h) { for (let k = 0; k < 3; k++) st('Gouache', '#cf3f35', h * .55, [[1560, y - h * .25 + k * h * .25, .95], [1670, y - h * .2 + k * h * .25, .95], [1790, y - h * .25 + k * h * .25, .95]]); }
+  for (let i = 0; i < 5; i++) st('Difuso medio', '#3a2550', 86, [[1746 + i * 5, 460, .8], [1764 + i * 6, 970, .8]], { op: .55 }); st('Témpera seca', '#fff3d8', 26, [[1612, 480, .7], [1586, 950, .7]]);
+  lay('Linterna'); shape('#2b2140', x => { x.rect(1588, 446, 164, 28); x.rect(1622, 340, 12, 110); x.rect(1706, 340, 12, 110); x.moveTo(1606, 344); x.lineTo(1670, 270); x.lineTo(1734, 344); x.rect(1666, 236, 8, 40); }); shape('#ffe08a', x => x.rect(1636, 350, 68, 92)); shape('#2b2140', x => { x.rect(1646, 620, 34, 52); x.rect(1650, 790, 38, 58); });
+  const hz = lay('Haz de luz'); shape('#ffe9a8', x => { x.moveTo(1650, 380); x.lineTo(-60, 150); x.lineTo(-60, 470); x.lineTo(1650, 410); }); copyRect(hz.tex, W.tmp, R.full()); blur(W.tmp, hz.tex, 14); hz.op = .36; hz.mode = 7; st('Halo', '#ffd070', 420, [[1670, 396, 1], [1674, 398, 1], [1668, 394, 1]]);
+  lay('Aves y tinta'); [[930, 480, 54], [1040, 420, 40], [850, 392, 34], [1130, 520, 30], [740, 500, 26]].forEach(([x, y, s]) => st('Tinta de estudio', '#241a35', s * .24, crv([[x - s, y - s * .1, .1], [x - s * .5, y - s * .42, .9], [x, y, .5], [x + s * .5, y - s * .46, .9], [x + s, y - s * .16, .1]], 26)));
+  lay('Mi capa'); clearHist(); gcTex(); film.on = true; film.list = []; Math.random = rnd; color.cur = '#d8452e'; doc.strokes = 0; doc.demo = true; touch(); uiAll(); changed(); save().then(nubeUI);
+}
+boot().catch(e => { console.error(e); $('load').textContent = 'No se pudo iniciar: ' + e.message; });
